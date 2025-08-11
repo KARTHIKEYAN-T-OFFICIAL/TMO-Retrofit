@@ -1,0 +1,53 @@
+<odoo>
+    <data>
+
+        <!-- Tree View for All Sessions Report -->
+        <record model="ir.ui.view" id="tmo_ndpc_all_session_report_list_view">
+            <field name="name">tmo.ndpc.all.sessions.report.list.view</field>
+            <field name="model">tmo.ndpc.all.sessions.report</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="session_id"/>
+                    <field name="owner"/>
+                    <field name="title"/>
+                    <field name="generic_id"/>
+                    <field name="created_on"/>
+                    <field name="session_status"/>
+                    <field name="review_status"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Tree View for Form Answer Report -->
+        <record model="ir.ui.view" id="tmo_ndpc_form_answer_report_list_view">
+            <field name="name">tmo.ndpc.form.answer.report.list.view</field>
+            <field name="model">tmo.ndpc.form.answer.report</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="session_id"/>
+                    <field name="session_owner"/>
+                    <field name="session_title"/>
+                    <field name="form_id"/>
+                    <field name="form_name"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Action for All Sessions Report -->
+        <record id="action_tmo_ndpc_all_sessions_report" model="ir.actions.act_window">
+            <field name="name">TMO NDPc All Sessions Report</field>
+            <field name="res_model">tmo.ndpc.all.sessions.report</field>
+            <field name="view_mode">tree,form</field>
+            <field name="target">current</field>
+        </record>
+
+        <!-- Action for Form Answer Report -->
+        <record id="action_tmo_ndpc_form_answer_report" model="ir.actions.act_window">
+            <field name="name">TMO NDPc Form Answer Report</field>
+            <field name="res_model">tmo.ndpc.form.answer.report</field>
+            <field name="view_mode">tree,form</field>
+            <field name="target">current</field>
+        </record>
+
+    </data>
+</odoo>

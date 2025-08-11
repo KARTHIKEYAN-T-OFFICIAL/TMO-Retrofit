@@ -1,0 +1,58 @@
+<odoo>
+  <data>
+
+  <record id="view_swapped_radios_tree" model="ir.ui.view">
+    <field name="name">swapped.radios.tree</field>
+    <field name="model">swapped.radios</field>
+    <field name="arch" type="xml">
+        <tree string="Swapped Radios">
+          <field name="region"/>
+          <field name="market"/>
+          <field name="site_id"/>
+          <field name="prodname"/>
+          <field name="serial_number"/>
+          <field name="swap_performed_by"/>
+          <field name="swap_date"/>
+          <field name="no_of_radios_swapped"/>
+          <field name="status"/>
+          <field name="notes"/>
+        </tree>
+    </field>
+  </record>
+
+  <record id="view_swapped_radios_form" model="ir.ui.view">
+    <field name="name">swapped.radios.form</field>
+    <field name="model">swapped.radios</field>
+    <field name="arch" type="xml">
+        <form string="Swapped Radios">
+          <sheet>
+            <group>
+              <group>
+                <field name="region"/>
+                <field name="market"/>
+                <field name="site_id"/>
+                <field name="prodname"/>
+                <field name="serial_number"/>
+              </group>
+              <group>  
+                <field name="swap_performed_by"/>
+                <field name="swap_date"/>
+                <field name="no_of_radios_swapped"/>
+                <field name="status"/>
+                <field name="notes"/>
+              </group>
+            </group>
+          </sheet>
+        </form>
+    </field>
+  </record>
+
+  <record id="action_tmo_swapped_radios" model="ir.actions.act_window">
+    <field name="name">Swapped Radios</field>
+    <field name="res_model">swapped.radios</field>
+    <field name="view_mode">tree,form</field>
+  </record>
+
+
+  </data>
+</odoo>

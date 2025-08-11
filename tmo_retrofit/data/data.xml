@@ -1,0 +1,87 @@
+<odoo>
+    <data noupdate="1">
+        
+        
+        <record id="default_db_data_source_tmo_retrofit_ndpd" model="nokia_data_ingestion.data_source">
+            <field name="name">Retrofit - AHLOA Swap NDPD - DB Data Source</field>
+            <field name="source_type">psql_server</field>
+            <field name="sql_database">abi_insights</field>
+            <field name="sql_host">production.aibi-prod-fp.ch-dc-os-gsn-107.k8s.dyn.nesc.nokia.net</field>
+            <field name="sql_port">30634</field>
+            <field name="sql_user">reporterdigideploy</field>
+            <field name="sql_password">postgres</field>
+            <field name="sql_odbc_driver_version">18</field>
+            <field name="sql_authentication_type">active_directory_password</field>    
+        </record>
+
+
+        <record id="cron_ahloa_swap_fetching_data_from_mbt_datas" model="ir.cron">
+            <field name="name">Retrofit - AHLOA Swap Fetching data from MBT</field>
+            <field name="model_id" ref="model_ahloa_swap"/>
+            <field name="state">code</field>
+            <field name="code">model.automatic_fetch_data()</field>
+            <field name="interval_number">1</field>  <!-- Interval number (1 minute) -->
+            <field name="interval_type">hours</field>  <!-- Time unit (minutes) -->
+            <field name="numbercall">-1</field>  <!-- -1 means it runs indefinitely -->
+            <field name="active">False</field>
+        </record>
+
+        <record id="cron_ahloa_swap_fetching_data_material_pickup_plan" model="ir.cron">
+            <field name="name">Retrofit - Auto E-mailer for material pick up plan to GC</field>
+            <field name="model_id" ref="model_ahloa_swap"/>
+            <field name="state">code</field>
+            <field name="code">model.automatic_fetch_material_pick_up()</field>
+            <field name="interval_number">1</field>  <!-- Interval number (1 minute) -->
+            <field name="interval_type">days</field>  <!-- Time unit (minutes) -->
+            <field name="numbercall">-1</field>  <!-- -1 means it runs indefinitely -->
+            <field name="active">False</field>
+        </record>
+
+
+        <record id="action_open_site_wise_stage_progress" model="ir.actions.server">
+            <field name="name">Stage Progress</field>
+            <field name="model_id" ref="tmo_retrofit.model_ahloa_swap"/>
+            <field name="state">code</field>
+            <field name="code">action = model.get_ahloa_swap_details_bulk()</field>
+        </record>
+        
+        
+        
+        <record id="cron_ahloa_swap_fetching_smp_gr_date_from_ndpd" model="ir.cron">
+            <field name="name">AHLOA Swap Fetching - SMP and GR Date from NDPD </field>
+            <field name="model_id" ref="model_ahloa_swap"/>
+            <field name="state">code</field>
+            <field name="code">model.fetch_data_smp_gr_date_ndpd()</field>
+            <field name="interval_number">1</field>  <!-- Interval number (1 minute) -->
+            <field name="interval_type">days</field>  <!-- Time unit (minutes) -->
+            <field name="numbercall">-1</field>  <!-- -1 means it runs indefinitely -->
+            <field name="active">False</field>
+        </record>
+        
+        
+        <record id="cron_ahloa_swap_fetching_nas_sql_connectivity" model="ir.cron">
+            <field name="name">NAS SQL Server - Connectivity </field>
+            <field name="model_id" ref="model_ahloa_swap"/>
+            <field name="state">code</field>
+            <field name="code">model.fetch_data_nas_sql_connectivity()</field>
+            <field name="interval_number">1</field>  <!-- Interval number (1 minute) -->
+            <field name="interval_type">days</field>  <!-- Time unit (minutes) -->
+            <field name="numbercall">-1</field>  <!-- -1 means it runs indefinitely -->
+            <field name="active">False</field>
+        </record>
+
+
+        <record id="ir_cron_fetch_nap_api_data" model="ir.cron">
+            <field name="name">Retrofit NAP API Data</field>
+            <field name="model_id" ref="model_tmo_retrofit_nap_api_back_data"/>
+            <field name="state">code</field>
+            <field name="code">model.fetch_nap_api_data()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="numbercall">-1</field>
+            <field name="active">False</field>
+        </record>
+
+
+    </data>
+</odoo>

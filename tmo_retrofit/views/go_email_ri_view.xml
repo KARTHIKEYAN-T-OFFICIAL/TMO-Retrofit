@@ -1,0 +1,211 @@
+<odoo>
+    <record id="view_tree_go_email_ri" model="ir.ui.view">
+        <field name="name">go.email.ri.tree</field>
+        <field name="model">go.email.ri</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="create_date"/>
+                <field name="pj_a3925_msl_pickup_finish"/>
+                <field name="mt_actualstarttime"/>
+                <field name="site_forecast_date"/>
+                <field name="m_market"/>
+                <field name="s_site_code"/>
+                <field name="outage_approval"/>
+                <field name="work_order_number"/>
+                <field name="smp_id"/>
+                <field name="gc_name"/>
+                <field name="project_scope_of_work"/>
+                <field name="aging"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_form_go_email_ri" model="ir.ui.view">
+        <field name="name">go.email.ri.form</field>
+        <field name="model">go.email.ri</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="send_email_ri" string="Send" type="object" class="oe_highlight"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="create_date"/>
+                            <field name="pj_a3925_msl_pickup_finish"/>
+                            <field name="mt_actualstarttime"/>
+                            <field name="site_forecast_date"/>
+                            <field name="m_market"/>
+                            <field name="s_site_code"/>
+                            <field name="email"/>
+                        </group>
+                        <group>
+                            <field name="outage_approval"/>
+                            <field name="work_order_number"/>
+                            <field name="smp_id"/>
+                            <field name="gc_name"/>
+                            <field name="project_scope_of_work"/>
+                            <field name="aging"/>
+                        </group>
+                    </group>
+                </sheet>
+
+            </form>
+        </field>
+    </record>
+
+    <record id="action_go_email_ri" model="ir.actions.act_window">
+        <field name="name">GC Picked up Material - Integration Forcast Pending</field>
+        <field name="res_model">go.email.ri</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_send_grouped_email_go_email_ri" model="ir.actions.server">
+        <field name="name">Send Email</field>
+        <field name="model_id" ref="tmo_retrofit.model_go_email_ri"/>
+        <field name="binding_model_id" ref="tmo_retrofit.model_go_email_ri"/>
+        <field name="state">code</field>
+        <field name="binding_view_types">list</field>
+        <field name="code">records.send_email_ri()</field>
+    </record>
+
+    <record id="view_tree_go_email_ri_fc_available" model="ir.ui.view">
+        <field name="name">go.email.ri.fc.available.tree</field>
+        <field name="model">go.email.ri.fc.available</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="create_date"/>
+                <field name="pj_a3925_msl_pickup_finish"/>
+                <field name="mt_actualstarttime"/>
+                <field name="outage_approval"/>
+                <field name="site_forecast_date"/>
+                <field name="m_market"/>
+                <field name="s_site_code"/>
+                <field name="work_order_number"/>
+                <field name="smp_id"/>
+                <field name="gc_name"/>
+                <field name="project_scope_of_work"/>
+                <field name="aging"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_form_go_email_ri_fc_available" model="ir.ui.view">
+        <field name="name">go.email.ri.fc.available.form</field>
+        <field name="model">go.email.ri.fc.available</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="send_email_ri" string="Send" type="object" class="oe_highlight"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="create_date"/>
+                            <field name="pj_a3925_msl_pickup_finish"/>
+                            <field name="mt_actualstarttime"/>
+                            <field name="outage_approval"/>
+                            <field name="site_forecast_date"/>
+                            <field name="m_market"/>
+                            <field name="email"/>
+                        </group>
+                        <group>
+                            <field name="s_site_code"/>
+                            <field name="work_order_number"/>
+                            <field name="smp_id"/>
+                            <field name="gc_name"/>
+                            <field name="project_scope_of_work"/>
+                            <field name="aging"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_go_email_ri_fc_available" model="ir.actions.act_window">
+        <field name="name">GC Picked up Material - Integration Forcast Available - Pre Requisite Pending</field>
+        <field name="res_model">go.email.ri.fc.available</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_send_grouped_email_go_email_ri_fc_available" model="ir.actions.server">
+        <field name="name">Send Email</field>
+        <field name="model_id" ref="tmo_retrofit.model_go_email_ri_fc_available"/>
+        <field name="binding_model_id" ref="tmo_retrofit.model_go_email_ri_fc_available"/>
+        <field name="state">code</field>
+        <field name="binding_view_types">list</field>
+        <field name="code">records.send_email_ri()</field>
+    </record>
+
+    <record id="view_tree_go_email_ri_completed" model="ir.ui.view">
+        <field name="name">go.email.ri.completed.tree</field>
+        <field name="model">go.email.ri.completed</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="create_date"/>
+                <field name="pj_a3925_msl_pickup_finish"/>
+                <field name="mt_actualstarttime"/>
+                <field name="outage_approval"/>
+                <field name="site_forecast_date"/>
+                <field name="m_market"/>
+                <field name="s_site_code"/>
+                <field name="work_order_number"/>
+                <field name="smp_id"/>
+                <field name="gc_name"/>
+                <field name="project_scope_of_work"/>
+                <field name="aging"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_form_go_email_ri_completed" model="ir.ui.view">
+        <field name="name">go.email.ri.completed.form</field>
+        <field name="model">go.email.ri.completed</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="send_email_ri" string="Send" type="object" class="oe_highlight"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="create_date"/>
+                            <field name="pj_a3925_msl_pickup_finish"/>
+                            <field name="mt_actualstarttime"/>
+                            <field name="outage_approval"/>
+                            <field name="site_forecast_date"/>
+                            <field name="m_market"/>
+                            <field name="email"/>
+                        </group>
+                        <group>
+                            <field name="s_site_code"/>
+                            <field name="work_order_number"/>
+                            <field name="smp_id"/>
+                            <field name="gc_name"/>
+                            <field name="project_scope_of_work"/>
+                            <field name="aging"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_go_email_ri_completed" model="ir.actions.act_window">
+        <field name="name">GC Picked up and all Pre - Requisites Completed</field>
+        <field name="res_model">go.email.ri.completed</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_send_grouped_email_go_email_ri_completed" model="ir.actions.server">
+        <field name="name">Send Email</field>
+        <field name="model_id" ref="tmo_retrofit.model_go_email_ri_completed"/>
+        <field name="binding_model_id" ref="tmo_retrofit.model_go_email_ri_completed"/>
+        <field name="state">code</field>
+        <field name="binding_view_types">list</field>
+        <field name="code">records.send_email_ri()</field>
+    </record>
+
+
+</odoo>

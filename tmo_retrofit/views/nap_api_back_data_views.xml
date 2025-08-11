@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+
+        <!-- Tree View -->
+        <record id="view_tree_retrofit_nap_api_data" model="ir.ui.view">
+            <field name="name">tmo.retrofit.nap.api.back.data.tree</field>
+            <field name="model">tmo.retrofit.nap.api.back.data</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="api_id"/>
+                    <field name="bts_id"/>
+                    <field name="product_name"/>
+                    <field name="serial_number"/>
+                    <field name="operational_status"/>
+                    <field name="status"/>
+                    <field name="region"/>
+                    <field name="market"/>
+                    <field name="last_seen"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Form View -->
+        <record id="view_form_retrofit_nap_api_data" model="ir.ui.view">
+            <field name="name">tmo.retrofit.nap.api.back.data.form</field>
+            <field name="model">tmo.retrofit.nap.api.back.data</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="api_id"/>
+                            <field name="bts_id"/>
+                            <field name="hardware_type"/>
+                            <field name="dn"/>
+                            <field name="product_code"/>
+                            <field name="product_name"/>
+                            <field name="serial_number"/>
+                            <field name="operational_status"/>
+                            <field name="vertical_position"/>
+                            <field name="horizontal_position"/>
+                            <field name="first_seen"/>
+                            <field name="last_seen"/>
+                            <field name="status"/>
+                            <field name="netact"/>
+                            <field name="region"/>
+                            <field name="market"/>
+                            <field name="site"/>
+                            <field name="category"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Action Window -->
+        <record id="action_retrofit_nap_api_data" model="ir.actions.act_window">
+            <field name="name">Retrofit NAP API Data</field>
+            <field name="res_model">tmo.retrofit.nap.api.back.data</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    No Retrofit NAP API Data found. Create a new one!
+                </p>
+            </field>
+        </record>
+
+
+    </data>
+</odoo>

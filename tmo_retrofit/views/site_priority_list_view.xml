@@ -1,0 +1,56 @@
+<odoo>
+    <record id="view_site_priority_list_tree" model="ir.ui.view">
+    <field name="name">site.priority.list.tree</field>
+    <field name="model">site.priority.list</field>
+    <field name="arch" type="xml">
+        <tree string="Site Priority List">
+            <field name="m_area"/>
+            <field name="m_market"/>
+            <field name="s_site_code"/>
+            <field name="pj_project_id"/>
+            <field name="pj_project_name"/>
+            <field name="pj_general_contractor"/>
+            <field name="priority"/>
+            <field name="criteria"/>
+            <field name="expected_complete_date"/>
+            <field name="notes"/>
+            <field name="remarks"/>
+        </tree>
+    </field>
+    </record>
+
+    <record id="view_site_priority_list_form" model="ir.ui.view">
+    <field name="name">site.priority.list.form</field>
+    <field name="model">site.priority.list</field>
+    <field name="arch" type="xml">
+        <form string="Site Priority List">
+            <sheet>
+                <group>
+                    <group>
+                        <field name="m_area"/>
+                        <field name="m_market"/>
+                        <field name="s_site_code"/>
+                        <field name="pj_project_id"/>
+                        <field name="pj_project_name"/>
+                        <field name="pj_general_contractor"/>
+                    </group>
+                    <group>
+                        <field name="priority"/>
+                        <field name="criteria"/>
+                        <field name="expected_complete_date"/>
+                        <field name="notes"/>
+                        <field name="remarks"/>
+                    </group>
+                </group>
+            </sheet>
+        </form>
+    </field>
+    </record>
+
+    <record id="action_site_priority_list" model="ir.actions.act_window">
+        <field name="name">Site Priority List</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">site.priority.list</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

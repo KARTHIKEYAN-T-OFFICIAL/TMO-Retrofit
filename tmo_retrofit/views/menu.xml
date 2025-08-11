@@ -1,0 +1,106 @@
+<odoo>
+    <menuitem id="main_menu_tmo_retrofit" name="TMO Retrofit" web_icon="tmo_retrofit,static/description/logo.jpg"/>
+
+    <menuitem id="menu_ahloa_swap" name="AHLOA Swap" action="action_ahloa_swap" parent="main_menu_tmo_retrofit" groups="group_ahloa_swap_user"/>
+    <menuitem name="MBT Report" id="tmo_ran_mbt_report_all" parent="main_menu_tmo_retrofit" action="dd_mea_volume_all.tmo_ran_mbt_report_central_action" groups="group_retrofit_mbt_user"/>
+    <menuitem name="GC Capacity Market Wise" id="tmo_gc_capacity_market" parent="main_menu_tmo_retrofit" action="action_gc_capacity_market" groups="group_ahloa_swap_user"/>
+
+    <menuitem id="menu_tmo_crane_usage_base" name="Past Crane Usage" parent="main_menu_tmo_retrofit"/>
+
+    <menuitem id="menu_tmo_crane_usage_root" name="Past Crane Usage" parent="menu_tmo_crane_usage_base" action="action_crane_usage" groups="group_ahloa_swap_user" sequence="5"/>
+    <menuitem id="menu_tmo_crane_usage_summary_root" name="Past Crane Usage Summary" parent="menu_tmo_crane_usage_base" action="action_crane_usage_summary" groups="group_ahloa_swap_user" sequence="10"/>
+
+    
+    
+    <menuitem id="menu_ahloa_swap_stages_progress_gantt_config"
+              name="Gantt Chart Config" 
+              parent="main_menu_tmo_retrofit" />
+
+    <menuitem id="menu_ahloa_swap_stages_progress" 
+              name="Sync Progress" 
+              parent="menu_ahloa_swap_stages_progress_gantt_config" 
+              action="action_open_site_wise_stage_progress" sequence="15"/>
+
+    <menuitem id="menu_ahloa_swap_stages" 
+              name="Stages" 
+              parent="menu_ahloa_swap_stages_progress_gantt_config" 
+              action="action_ahloa_swap_stages" sequence="20"/>
+
+    <menuitem id="menu_pm_tracker" 
+              name="PM Tracker" 
+              parent="main_menu_tmo_retrofit" 
+              action="action_pm_tracker"
+              groups="group_ahloa_swap_user"/>
+
+   <menuitem id="menu_swap_daily_progress" name="Swap Daily Progress" parent="main_menu_tmo_retrofit" action="action_tmo_swapped_radios" groups="group_ahloa_swap_user"/>
+
+    <menuitem id="menu_go_email_ri" name="Go Email to RI" parent="main_menu_tmo_retrofit" groups="group_ahloa_swap_user"/>
+    <menuitem id="menu_market_supplier_email" name="Supplier Email Market Wise" parent="menu_go_email_ri" action="action_market_supplier_email" sequence="1" groups="group_ahloa_swap_user"/>
+    <menuitem id="menu_go_email_ri_fc_pending" name="GC Picked up Material -  Integration Forcast Pending" parent="menu_go_email_ri" action="action_go_email_ri" sequence="2" groups="group_ahloa_swap_user"/>
+    <menuitem id="menu_go_email_ri_fc_available" name="GC Picked up Material - Integration Forcast Available - Pre Requisite Pending" parent="menu_go_email_ri" sequence="3" action="action_go_email_ri_fc_available" groups="group_ahloa_swap_user"/>
+    <menuitem id="menu_go_email_ri_completed" name="GC Picked up and all Pre - Requisites Completed" parent="menu_go_email_ri" action="action_go_email_ri_completed" sequence="4" groups="group_ahloa_swap_user"/>
+
+    <menuitem id="menu_fast_tracker" name="FAST Tracker" parent="main_menu_tmo_retrofit" action="action_fast_tracker" groups="group_ahloa_swap_user"/>
+    <menuitem id="menu_site_priority_list" name="Site Priority List" parent="main_menu_tmo_retrofit" action="action_site_priority_list" groups="group_ahloa_swap_user"/>
+
+    <menuitem id="menu_nas_nest_queue" name="NAS - NEST Queue" parent="main_menu_tmo_retrofit" action="action_nas_nest_queue" groups="group_ahloa_swap_user"/>
+
+    <menuitem id="menu_retrofit_nap_api_data" name="NAP API Details"
+                  parent="main_menu_tmo_retrofit"
+                  action="action_retrofit_nap_api_data"
+                  sequence="10"/>
+    <!-- Group Parent Menu for NDPc Reports -->
+<menuitem id="menu_tmo_ndpc_reports_group"
+          name="NDPc Reports"
+          parent="main_menu_tmo_retrofit"
+          sequence="50"
+          groups="group_ahloa_swap_user"/>
+
+<!-- TMO NDPc All Sessions Report -->
+<menuitem id="menu_tmo_ndpc_all_sessions_report"
+          name="TMO NDPc All Sessions Report"
+          parent="menu_tmo_ndpc_reports_group"
+          action="action_tmo_ndpc_all_sessions_report"
+          sequence="1"
+          groups="group_ahloa_swap_user"/>
+
+<!-- TMO NDPc Form Answer Report -->
+<menuitem id="menu_tmo_ndpc_form_answer_report"
+          name="TMO NDPc Form Answer Report"
+          parent="menu_tmo_ndpc_reports_group"
+          action="action_tmo_ndpc_form_answer_report"
+          sequence="2"
+          groups="group_ahloa_swap_user"/>
+
+<!-- NDPc Session Mapping -->
+<menuitem id="menu_ndpc_session_mapping"
+          name="NDPc Session Mapping"
+          parent="menu_tmo_ndpc_reports_group"
+          action="action_ndpc_session_mapping"
+          sequence="3"
+          groups="group_ahloa_swap_user"/>
+
+    <menuitem id="menu_tmo_gc_tracker"
+          name="GC Tracker"
+          parent="main_menu_tmo_retrofit"
+          action="action_tmo_gc_tracker"
+          sequence="51"
+          groups="group_ahloa_swap_user"/>
+
+        <menuitem id="menu_tmo_supplier_swap_tracker"
+          name="Supplier Swap Tracker"
+          parent="main_menu_tmo_retrofit"
+          action="action_tmo_supplier_swap_tracker"
+          sequence="52"
+          groups="group_ahloa_swap_user"/>
+
+    <menuitem id="menu_tmo_dd_alarms"
+          name="Alarms"
+          parent="main_menu_tmo_retrofit"
+          action="action_tmo_dd_alarms"
+          sequence="53"
+          groups="group_ahloa_swap_user"/>
+
+
+
+</odoo>

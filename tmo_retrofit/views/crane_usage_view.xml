@@ -1,0 +1,53 @@
+<odoo>
+    <record id="view_tree_crane_usage" model="ir.ui.view">
+        <field name="name">crane.usage.tree</field>
+        <field name="model">crane.usage</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="region"/>
+                <field name="market"/>
+                <field name="customer_site_code"/>
+                <field name="smp_name"/>
+                <field name="scoping_package_crane_required"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_search_crane_usage" model="ir.ui.view">
+        <field name="name">crane.usage.search</field>
+        <field name="model">crane.usage</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="region"/>
+                <field name="market"/>
+                <field name="customer_site_code"/>
+                <field name="smp_name"/>
+                <field name="scoping_package_crane_required"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_pivot_crane_usage" model="ir.ui.view">
+        <field name="name">crane.usage.pivot</field>
+        <field name="model">crane.usage</field>
+        <field name="arch" type="xml">
+            <pivot string="Crane Usage Analysis">
+                <field name="region" type="row"/>
+                <field name="market" type="row"/>
+                <field name="customer_site_code" type="row"/>
+                <field name="smp_name" type="col"/>
+                <field name="scoping_package_crane_required" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+
+    <record id="action_crane_usage" model="ir.actions.act_window">
+        <field name="name">Crane Usage</field>
+        <field name="res_model">crane.usage</field>
+        <field name="view_mode">tree,pivot</field>
+        <field name="search_view_id" ref="view_search_crane_usage"/>
+    </record>
+
+    
+</odoo>

@@ -1,0 +1,105 @@
+<odoo>
+    <!-- Tree View -->
+    <record id="view_ahloa_swap_progress_tree" model="ir.ui.view">
+        <field name="name">ahloa.swap.project.stage.progress.tree</field>
+        <field name="model">ahloa.swap.project.stage.progress</field>
+        <field name="arch" type="xml">
+            <tree string="Project Stage Progress">
+                <!-- <field name="ahloa_swap_id"/> -->
+                <field name="project_id"/>
+                <field name="stage_id"/>
+                <field name="start_date"/>
+                <field name="end_date"/>
+                <field name="parent_id"/>
+                <field name="status"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_ahloa_swap_progress_form" model="ir.ui.view">
+        <field name="name">ahloa.swap.project.stage.progress.form</field>
+        <field name="model">ahloa.swap.project.stage.progress</field>
+        <field name="arch" type="xml">
+            <form string="Project Stage Progress">
+                <sheet>
+                    <group>
+                        <!-- <field name="ahloa_swap_id"/> -->
+                        <field name="project_id"/>
+                        <field name="stage_id"/>
+                        <field name="start_date"/>
+                        <field name="end_date"/>
+                        
+                        <field name="status"/>
+                        <!-- <field name="completed_date"/> -->
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <!-- Search View -->
+    <!-- <record id="view_ahloa_swap_progress_search" model="ir.ui.view">
+        <field name="name">ahloa.swap.project.stage.progress.search</field>
+        <field name="model">ahloa.swap.project.stage.progress</field>
+        <field name="arch" type="xml">
+            <search string="Search Progress Records">
+                <field name="ahloa_swap_id"/>
+                <field name="project_id"/>
+                <field name="stage_id"/>
+                <filter name="filter_completed" string="Completed" domain="[('completed_date','!=',False)]"/>
+            </search>
+        </field>
+    </record> -->
+
+
+    <!-- Gantt View -->
+    
+
+
+    <record id="view_ahloa_swap_progress_gantt" model="ir.ui.view">
+        <field name="name">ahloa.swap.project.stage.progress.ks_gantt</field>
+        <field name="model">ahloa.swap.project.stage.progress</field>
+        <field name="arch" type="xml">
+            <dd_ks_gantt
+                    ks_task_start_date="start_date"
+                    ks_task_end_date="end_date"
+                    ks_task_id="id"
+                    ks_task_name="name"
+                    ks_task_progress="progress"
+                    ks_task_stage_id="parent_id"
+                    ks_task_color="stage_color"
+                    ks_parent_task="parent_id"
+                    ks_task_parent="parent_id"
+                    sequence="sequence"
+                    ks_task_link="ks_task_link_json"
+                    ks_task_link_info='{
+                        "ks_link_source": "ahloa_swap_source_task_id",
+                        "ks_link_target": "ahloa_swap_target_task_id",
+                        "model": "ahloa.swap.task.link"
+                    }'                
+                    >
+                    <field name="ahloa_swap_id"/>
+                <field name="project_id"/>
+                <field name="start_date"/>
+                <field name="end_date"/>
+        </dd_ks_gantt>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_ahloa_swap_progress" model="ir.actions.act_window">
+        <field name="name">Stage Progress</field>
+        <field name="res_model">ahloa.swap.project.stage.progress</field>        
+        <field name="view_mode">tree,form,dd_ks_gantt</field>
+        <field name="context">{'search_default_group_by_project_id': 1}</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+                    (0, 0, {'view_mode': 'tree', 'view_id': ref('view_ahloa_swap_progress_tree')}),
+                    (0, 0, {'view_mode': 'form', 'view_id': ref('view_ahloa_swap_progress_form')}),
+                    (0, 0, {'view_mode': 'dd_ks_gantt', 'view_id': ref('view_ahloa_swap_progress_gantt')})
+                    ]"/>
+    </record>
+
+    
+</odoo>

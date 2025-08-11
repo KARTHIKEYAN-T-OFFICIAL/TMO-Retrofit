@@ -1,0 +1,132 @@
+<odoo>
+	
+	<record id="view_pm_tracker_tree" model="ir.ui.view">
+		<field name="name">pm.tracker.tree</field>
+		<field name="model">pm.tracker</field>
+		<field name="arch" type="xml">
+			<tree string="PM Tracker">
+				<field name="region"/>
+				<field name="market"/>
+				<field name="site_id"/>
+				<field name="smp_id"/>
+				<field name="project_id"/>
+				<field name="site_status"/>
+				<field name="current_issues"/>
+				<field name="action_plan_owner"/>
+				<field name="issue_owner"/>
+				<field name="nokia_gc"/>
+				<field name="spo_provided_to_gc"/>
+				<field name="require_crane_manlift"/>
+				<field name="request_crane_manlift"/>
+				<field name="any_additional_crs"/>
+				<field name="quote_submitted_to_cqt"/>
+				<field name="e_quote_submitted_to_tmo"/>
+				<field name="tower_owner"/>
+				<field name="tower_type"/>
+				<field name="entitlement_plan"/>
+				<field name="entitlement_actual"/>
+				<field name="entitlement_week_no"/>
+				<field name="scope_reviewed_with_gc"/>
+				<field name="ntp_received_forecast"/>
+				<field name="ntp_received_actual"/>		  
+				<field name="bom_in_bat_plan"/>
+				<field name="bom_in_bat_actual"/>
+				<field name="bom_in_aims_plan"/>
+				<field name="bom_in_aims_actual"/>
+				<field name="swap_planned_date"/>
+				<field name="swap_planned_week_no"/>
+				<field name="outage_required"/>
+				<field name="outage_approval_request"/>
+				<field name="cr_wo_no"/>
+				<field name="crew_lead_name"/>
+				<field name="crew_lead_number"/>
+				<field name="swap_actual_date"/>
+				<field name="swap_actual_week_no"/>	  
+				<field name="num_sectors_radios_to_be_swapped"/>
+				<field name="swapped_radios"/>
+				<field name="call_test"/>
+				<field name="e911"/>
+				<field name="post_tests"/>
+				<field name="quality_checklist"/>
+				<field name="forty_eight_hrs_alm_free"/>
+				<field name="scrap_confirmation"/>
+				<field name="scrap_certificate"/>
+				<field name="comments_notes"/>
+			</tree>
+		</field>
+    </record>
+
+	<record id="view_pm_tracker_form" model="ir.ui.view">
+		<field name="name">pm.tracker.form</field>
+		<field name="model">pm.tracker</field>
+		<field name="arch" type="xml">
+			<form string="PM Tracker">
+				<sheet>
+					<group>
+						<group>
+							<field name="region"/>
+							<field name="market"/>
+							<field name="site_id"/>
+							<field name="smp_id"/>
+							<field name="project_id"/>
+							<field name="site_status"/>
+							<field name="current_issues"/>
+							<field name="action_plan_owner"/>
+							<field name="issue_owner"/>
+							<field name="nokia_gc"/>
+							<field name="spo_provided_to_gc"/>
+							<field name="require_crane_manlift"/>
+							<field name="request_crane_manlift"/>
+							<field name="any_additional_crs"/>
+							<field name="quote_submitted_to_cqt"/>
+							<field name="e_quote_submitted_to_tmo"/>
+							<field name="tower_owner"/>
+							<field name="tower_type"/>
+							<field name="entitlement_plan"/>
+							<field name="entitlement_actual"/>
+						</group>
+						<group>
+							<field name="entitlement_week_no"/>
+							<field name="scope_reviewed_with_gc"/>
+							<field name="ntp_received_forecast"/>
+							<field name="ntp_received_actual"/>		  
+							<field name="bom_in_bat_plan"/>
+							<field name="bom_in_bat_actual"/>
+							<field name="bom_in_aims_plan"/>
+							<field name="bom_in_aims_actual"/>
+							<field name="swap_planned_date"/>
+							<field name="swap_planned_week_no"/>
+							<field name="outage_required"/>
+							<field name="outage_approval_request"/>
+							<field name="cr_wo_no"/>
+							<field name="crew_lead_name"/>
+							<field name="crew_lead_number"/>
+							<field name="swap_actual_date"/>
+							<field name="swap_actual_week_no"/>	  
+							<field name="num_sectors_radios_to_be_swapped"/>
+							<field name="swapped_radios"/>
+							<field name="call_test"/>
+							<field name="e911"/>
+							<field name="post_tests"/>
+							<field name="quality_checklist"/>
+							<field name="forty_eight_hrs_alm_free"/>
+							<field name="scrap_confirmation"/>
+							<field name="scrap_certificate"/>
+							<field name="comments_notes"/>
+						</group>
+					</group>
+				</sheet>
+			</form>
+		</field>
+    </record>
+
+
+    <record id="action_pm_tracker" model="ir.actions.act_window">
+        <field name="name">PM Tracker</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">pm.tracker</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+
+</odoo>

@@ -1,0 +1,191 @@
+<odoo>
+  <data>
+
+  <record id="view_ahloa_swap_tree" model="ir.ui.view">
+    <field name="name">ahloa.swap.tree</field>
+    <field name="model">ahloa.swap</field>
+    <field name="arch" type="xml">
+        <tree string="Swap Projects">
+          <field name="area"/>
+          <field name="market"/>
+          <field name="site_code"/>
+          <field name="project_id"/>
+          <field name="region"/>
+          <field name="smp_name"/>
+          <field name="smp_id"/>
+          <field name="site_class"/>
+          <field name="program_name"/>
+          <field name="material_availability"/>
+          <field name="spo_to_gc"/>
+          <field name="entitlement"/>
+          <field name="crane_requirement"/>
+          <field name="ntp_availability"/>
+          <field name="outage_approval"/>
+          <field name="site_access"/>
+          <field name="ndpc_session"/>
+          <field name="site_forecast_date"/>
+          <button class="oe_stat_button" type="object"
+              name="get_ahloa_swap_details" icon="fa-tasks" string="Gantt View">
+          </button>
+        </tree>
+    </field>
+  </record>
+
+
+  <record id="view_ahloa_swap_form" model="ir.ui.view">
+    <field name="name">ahloa.swap.form</field>
+    <field name="model">ahloa.swap</field>
+    <field name="arch" type="xml">
+        <form string="Swap Project Details">
+            <sheet>
+
+               <div name="button_box" class="oe_button_box" style="margin-bottom: 16px;">
+                    <button name="get_ahloa_swap_details"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fa-tasks">Gantt View
+                    </button>
+                </div>
+
+              <group>
+                <group>
+                    <field name="area" required="1"/>
+                    <field name="market" required="1"/>
+                    <field name="site_code"  required="1"/>
+                    <field name="project_id"  required="1"/>
+                    <field name="region" />
+                    <field name="site_class"/>
+                    <field name="program_name"/>
+                    <field name="material_availability"/>
+                    <field name="spo_to_gc"/>
+                    <field name="site_list_received_from_tmo"/>
+                    <field name="entitlement"/>
+                    <field name="ntp_availability"/>
+                    <field name="site_forecast_date"/>
+                    <field name="crane_requirement"/>
+                    <field name="crane_available"/>
+                    <field name="crane_available_date"/>
+                    <field name="cr_in_cqt_as_required"/>
+                    <field name="gsd_pdm_email"/>
+                    <field name="gc_email"/>
+                    <field name="day_wise_gc_capacity" force_save="1"/>
+                    <field name="gc_capacity_mail"/>
+                    <field name="gc_material_pickup_status"/>
+                </group>
+                <group> 
+                    <field name="smp_name"/>
+                    <field name="smp_id"/>
+                    <field name="site_access"/>
+                    <field name="ndpc_session"/>
+                    <field name="suggested_time_for_kickoff_call"/>
+                    <field name="e911_permission_status"/>
+                    <field name="work_order_number"/>
+                    <field name="bts_engineer_on_site"/>
+                    <field name="integration_date_go_email"/>
+                    <field name="btse_phone_number_on_site"/>
+                    <field name="gc_company"/>
+                    <field name="project_scope_of_work"/>
+                    <field name="hub_id"/>
+                    <field name="ptid"/>
+                    <field name="gc_crew_lead"/>
+                    <field name="gc_crew_lead_phone_no"/>
+                    <field name="csr_port_no"/>
+                    <field name="commission_integ_date"/>
+                    <field name="go_mail_status"/>
+                </group>
+                </group>
+                <group>
+                  <field name="outage_approval"/>
+                </group>
+            </sheet>
+        </form>
+    </field>
+  </record>
+
+
+
+
+  <record id="action_ahloa_swap" model="ir.actions.act_window">
+    <field name="name">AHLOA SWAP</field>
+    <field name="res_model">ahloa.swap</field>
+    <field name="view_mode">tree,form</field>
+    <field name="view_ids" eval="[(5, 0, 0),
+                (0, 0, {'view_mode': 'tree', 'view_id': ref('view_ahloa_swap_tree')}),
+                (0, 0, {'view_mode': 'form', 'view_id': ref('view_ahloa_swap_form')})
+                ]"/>
+  </record>
+  
+  
+  
+  <!-- Tree View for ahloa.swap.smp.details -->
+    <record id="view_ahloa_swap_smp_details_tree" model="ir.ui.view">
+        <field name="name">ahloa.swap.smp.details.tree</field>
+        <field name="model">ahloa.swap.smp.details</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="smp_name"/>
+                <field name="smp_id"/>
+                <field name="t_mobile_project_id"/>
+                <field name="implementationvendor"/>
+                <field name="task_name"/>
+                <field name="mt_plannedstarttime"/>
+                <field name="mt_plannedendtime"/>
+                <field name="mt_actualstarttime"/>
+                <field name="mt_actualendtime"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Tree View for ahloa.swap.smp.gr.date.details -->
+    <record id="view_ahloa_swap_smp_gr_date_details_tree" model="ir.ui.view">
+        <field name="name">ahloa.swap.smp.gr.date.details.tree</field>
+        <field name="model">ahloa.swap.smp.gr.date.details</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="smp_id"/>
+                <field name="gr_date"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Action for ahloa.swap.smp.details -->
+    <record id="action_ahloa_swap_smp_details" model="ir.actions.act_window">
+        <field name="name">SMP Swap Details</field>
+        <field name="res_model">ahloa.swap.smp.details</field>
+        <field name="view_mode">tree</field>
+    </record>
+
+    <!-- Action for ahloa.swap.smp.gr.date.details -->
+    <record id="action_ahloa_swap_smp_gr_date_details" model="ir.actions.act_window">
+        <field name="name">SMP GR Date Details</field>
+        <field name="res_model">ahloa.swap.smp.gr.date.details</field>
+        <field name="view_mode">tree</field>
+    </record>
+
+    
+  
+  
+  
+  
+
+  <menuitem id="main_menu_tmo_retrofit" name="TMO Retrofit" />
+  <menuitem id="menu_ahloa_swap" name="AHLOA Swap" action="action_ahloa_swap" parent="main_menu_tmo_retrofit" groups="group_ahloa_swap_user"/>
+
+   
+  <menuitem id="menu_ahloa_swap_ndp_sync_menu" name="NDPD Sync" action="action_ahloa_swap" parent="main_menu_tmo_retrofit" groups="group_ahloa_swap_user"/>
+   
+  <!-- Submenu and menu item for SMP Details -->
+<menuitem id="menu_ahloa_swap_smp_details" name="SMP Details"
+          parent="menu_ahloa_swap_ndp_sync_menu" sequence="1" action="action_ahloa_swap_smp_details"/>
+
+	<!-- Submenu and menu item for GR Date Details -->
+	<menuitem id="menu_ahloa_swap_smp_gr_date_details" name="SMP GR Dates"
+          parent="menu_ahloa_swap_ndp_sync_menu" sequence="2" action="action_ahloa_swap_smp_gr_date_details"/>
+
+
+
+
+
+  
+  </data>
+</odoo>

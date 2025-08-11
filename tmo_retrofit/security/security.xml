@@ -1,0 +1,19 @@
+<odoo>
+
+
+    <record model="ir.module.category" id="category_tmo_retrofit">
+        <field name="name">TMO Retrofit</field>
+        <field name="sequence">106</field>
+    </record>
+
+    <record id="group_ahloa_swap_user" model="res.groups">
+        <field name="name">Ahloa Swap User</field>
+        <field name="category_id" ref="category_tmo_retrofit"/>
+    </record>
+
+    <record id="group_retrofit_mbt_user" model="res.groups">
+        <field name="name">MBT User</field>
+        <field name="category_id" ref="category_tmo_retrofit"/>
+    </record>
+
+</odoo>

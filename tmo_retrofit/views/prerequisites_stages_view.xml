@@ -1,0 +1,54 @@
+<odoo>
+    <record id="view_ahloa_swap_stages_tree" model="ir.ui.view">
+        <field name="name">ahloa.swap.prerequisites.stages.tree</field>
+        <field name="model">ahloa.swap.prerequisites.stages</field>
+        <field name="arch" type="xml">
+            <tree string="Swap Prerequisites Stages" editable="bottom">
+                <field name="sequence" />
+                <field name="parent_id"/>
+                <field name="name" />
+                <field name="new_type"/>
+                <field name="duration_days"/>
+            </tree>
+        </field>
+    </record>
+
+
+    <record id="view_ahloa_swap_stages_form" model="ir.ui.view">
+        <field name="name">ahloa.swap.prerequisites.stages.form</field>
+        <field name="model">ahloa.swap.prerequisites.stages</field>
+        <field name="arch" type="xml">
+            <form string="Swap Prerequisites Stage">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="sequence"/>
+                        <field name="duration_days"/>
+                        <field name="parent_id"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="view_ahloa_swap_stages_search" model="ir.ui.view">
+        <field name="name">ahloa.swap.prerequisites.stages.search</field>
+        <field name="model">ahloa.swap.prerequisites.stages</field>
+        <field name="arch" type="xml">
+            <search string="Search Stages">
+                <field name="name"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_ahloa_swap_stages" model="ir.actions.act_window">
+        <field name="name">Swap Prerequisites Stages</field>
+        <field name="res_model">ahloa.swap.prerequisites.stages</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_ahloa_swap_stages_search"/>
+    </record>
+
+    
+    
+</odoo>

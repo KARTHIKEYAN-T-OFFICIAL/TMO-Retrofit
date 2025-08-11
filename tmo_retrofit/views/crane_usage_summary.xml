@@ -1,0 +1,42 @@
+<odoo>
+    <record id="view_tree_crane_usage_summary" model="ir.ui.view">
+        <field name="name">crane.usage.summary.tree</field>
+        <field name="model">crane.usage.summary</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="region"/>
+                <field name="market"/>
+                <field name="customer_site_code"/>
+                <field name="count_of_customer_site_code"/>
+                <field name="crane_used"/>
+                <field name="crane_used_instance"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_search_crane_usage_summary" model="ir.ui.view">
+        <field name="name">crane.usage.summary.search</field>
+        <field name="model">crane.usage.summary</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="region"/>
+                <field name="market"/>
+                <field name="customer_site_code"/>
+                <field name="count_of_customer_site_code"/>
+                <field name="crane_used"/>
+                <field name="crane_used_instance"/>
+            </search>
+        </field>
+    </record>
+
+
+    <record id="action_crane_usage_summary" model="ir.actions.act_window">
+        <field name="name">Crane Usage Summary</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">crane.usage.summary</field>
+        <field name="view_mode">tree</field>
+        <field name="search_view_id" ref="view_search_crane_usage_summary"/>
+    </record>
+
+    
+</odoo>

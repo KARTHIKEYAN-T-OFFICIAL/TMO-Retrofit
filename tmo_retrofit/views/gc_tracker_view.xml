@@ -1,0 +1,74 @@
+<odoo>
+  <data>
+
+  <record id="view_gc_tracker_tree" model="ir.ui.view">
+    <field name="name">gc.tracker.tree</field>
+    <field name="model">gc.tracker</field>
+    <field name="arch" type="xml">
+        <tree>
+          <field name="s_no"/>
+          <field name="region"/>
+          <field name="market"/>
+          <field name="site_id"/>
+          <field name="smp_id"/>
+        </tree>
+    </field>
+  </record>
+
+  <record id="view_gc_tracker_form" model="ir.ui.view">
+    <field name="name">gc.tracker.form</field>
+    <field name="model">gc.tracker</field>
+    <field name="arch" type="xml">
+        <form>
+          <sheet>
+            <group>
+              <group>
+                  <field name="s_no"/>
+                  <field name="region"/>
+                  <field name="market"/>
+                  <field name="site_id"/>
+                  <field name="smp_id"/>
+                  <field name="latitude"/>
+                  <field name="longitude"/>
+                  <field name="address"/>
+                  <field name="site_access"/>
+                  <field name="access_note"/>
+                  <field name="site_priority"/>
+                  <field name="entitlement_date"/>
+                  <field name="material_pickup_planned_date"/>
+                  <field name="material_pickup_actual_date"/>
+                  <field name="swap_forecast_week"/>
+                  <field name="gc_name"/>
+                  <field name="crew_lead_name"/>
+                  <field name="crew_contact"/>
+              </group>
+              <group>
+                <field name="ndpd_access_crew"/>
+                <field name="ndpd_session_created"/>
+                <field name="crane_require"/>
+                <field name="crane_available"/>
+                <field name="crane_notes"/>
+                <field name="asset_tag"/>
+                <field name="outage_approve_status"/>
+                <field name="outage_approve_duration"/>
+                <field name="actual_approve_duration"/>
+                <field name="swap_completion_status"/>
+                <field name="swap_completion_date"/>
+                <field name="site_cancel"/>
+                <field name="scarp_reference"/>
+                <field name="notes"/>
+              </group>
+            </group>
+          </sheet>
+        </form>
+    </field>
+  </record>
+
+  <record id="action_tmo_gc_tracker" model="ir.actions.act_window">
+    <field name="name">GC Tracker</field>
+    <field name="res_model">gc.tracker</field>
+    <field name="view_mode">tree,form</field>
+  </record>
+
+  </data>
+</odoo>

@@ -1,0 +1,42 @@
+<odoo>
+    <record id="view_tree_ndpc_session_mapping" model="ir.ui.view">
+        <field name="name">ndpc.session.mapping.tree</field>
+        <field name="model">ndpc.session.mapping</field>
+        <field name="arch" type="xml">
+            <tree string = "NDPc Session Mapping">
+                <field name="ndpc_session_id"/>
+                <field name="ndpc_session_name"/>
+                <field name="site_id"/>
+                <field name="smp_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_form_ndpc_session_mapping" model="ir.ui.view">
+        <field name="name">ndpc.session.mapping.form</field>
+        <field name="model">ndpc.session.mapping</field>
+        <field name="arch" type="xml">
+            <form string = "NDPc Session Mapping">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="ndpc_session_id"/>
+                            <field name="ndpc_session_name"/>
+                        </group>
+                        <group>
+                            <field name="site_id"/>
+                            <field name="smp_id"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_ndpc_session_mapping" model="ir.actions.act_window">
+        <field name="name">NDPc Session Mapping</field>
+        <field name="res_model">ndpc.session.mapping</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+</odoo>

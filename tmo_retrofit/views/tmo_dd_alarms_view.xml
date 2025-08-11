@@ -1,0 +1,64 @@
+<odoo>
+    <record id="view_tmo_dd_alarms_tree" model="ir.ui.view">
+    <field name="name">tmo.dd.alarms.tree</field>
+    <field name="model">tmo.dd.alarms</field>
+    <field name="arch" type="xml">
+        <tree>
+            <field name="oss"/>
+            <field name="start_datetime"/>
+            <field name="cancel_datetime"/>
+            <field name="consec_nbr"/>
+            <field name="mrbts"/>
+            <field name="dn"/>
+            <field name="bts_name"/>
+            <field name="alarm_number"/>
+            <field name="severity"/>
+            <field name="alarm_type"/>
+            <field name="text"/>
+            <field name="supplementary_info"/>
+            <field name="diagnostic_info"/>
+            <field name="active_until"/>
+            <field name="duration"/>
+        </tree>
+    </field>
+    </record>
+
+    <record id="view_tmo_dd_alarms_form" model="ir.ui.view">
+    <field name="name">tmo.dd.alarms.form</field>
+    <field name="model">tmo.dd.alarms</field>
+    <field name="arch" type="xml">
+        <form>
+            <sheet>
+                <group>
+                    <group>
+                        <field name="oss"/>
+                        <field name="start_datetime"/>
+                        <field name="cancel_datetime"/>
+                        <field name="consec_nbr"/>
+                        <field name="mrbts"/>
+                        <field name="dn"/>
+                        <field name="bts_name"/>
+                        <field name="alarm_number"/>
+                    </group>
+                    <group>
+                        <field name="severity"/>
+                        <field name="alarm_type"/>
+                        <field name="text"/>
+                        <field name="supplementary_info"/>
+                        <field name="diagnostic_info"/>
+                        <field name="active_until"/>
+                        <field name="duration"/>
+                    </group>
+                </group>
+            </sheet>
+        </form>
+    </field>
+    </record>
+
+    <record id="action_tmo_dd_alarms" model="ir.actions.act_window">
+        <field name="name">Alarms</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">tmo.dd.alarms</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>
